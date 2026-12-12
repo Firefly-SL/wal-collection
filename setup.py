@@ -69,8 +69,14 @@ def navigation_links(page_num, total_pages):
 def write_page(output_path: Path, images, page_num, total_pages):
     lines = navigation_links(page_num, total_pages)
 
-    # For images
     for img in images:
+        anchor = re.sub(
+            r"[^a-z0-9_-]",
+            "",
+            img.stem.lower().replace(" ", "_")
+        )
+
+        lines.append(f'<a name="{anchor}"></a>')
         lines.append(
             f"![{img.name}](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/{img.as_posix()}>)"
         )
