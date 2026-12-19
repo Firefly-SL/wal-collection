@@ -1,4 +1,4 @@
-name: Generate wallpaper metadata and thumbnails for website
+name: Run web-setup
 
 on:
   workflow_dispatch:
