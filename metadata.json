@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-19T06:49:53.806388+00:00",
-  "totalWallpapers": 634,
+  "generatedAt": "2026-12-19T16:43:21.905Z",
+  "totalWallpapers": 635,
   "totalCollections": 9,
-  "totalOriginalSize": 1226822919,
-  "totalThumbnailSize": 19823996,
+  "totalOriginalSize": 1226934622,
+  "totalThumbnailSize": 19837222,
   "wallpapers": [
     {
       "id": "collection 1-a_cartoon_of_a_girl_with_blue_hair_and_a_skull.jpg",
@@ -328,7 +328,7 @@
       "height": 1920,
       "resolution": "3840x1920",
       "ratio": "2:1",
-      "ratioNumeric": 2.0,
+      "ratioNumeric": 2,
       "normalizedRatio": "16:9",
       "format": "jpeg",
       "thumbnailFormat": "webp",
@@ -1581,6 +1581,26 @@
       ]
     },
     {
+      "id": "collection 2-forest_sky_view.png",
+      "name": "forest_sky_view",
+      "filename": "forest_sky_view.png",
+      "collection": 2,
+      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%202/forest_sky_view.png",
+      "thumbnailSrc": "/thumbnails/collection 2/forest_sky_view.png.webp",
+      "width": 6000,
+      "height": 4000,
+      "resolution": "6000x4000",
+      "ratio": "3:2",
+      "ratioNumeric": 1.5,
+      "normalizedRatio": "3:2",
+      "format": "png",
+      "thumbnailFormat": "webp",
+      "tags": [
+        "4K",
+        "Landscape"
+      ]
+    },
+    {
       "id": "collection 2-forest-foggy-misty-cloudy.png",
       "name": "forest-foggy-misty-cloudy",
       "filename": "forest-foggy-misty-cloudy.png",
@@ -1616,26 +1636,6 @@
       "format": "png",
       "thumbnailFormat": "webp",
       "tags": [
-        "Landscape"
-      ]
-    },
-    {
-      "id": "collection 2-forest_sky_view.png",
-      "name": "forest_sky_view",
-      "filename": "forest_sky_view.png",
-      "collection": 2,
-      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%202/forest_sky_view.png",
-      "thumbnailSrc": "/thumbnails/collection 2/forest_sky_view.png.webp",
-      "width": 6000,
-      "height": 4000,
-      "resolution": "6000x4000",
-      "ratio": "3:2",
-      "ratioNumeric": 1.5,
-      "normalizedRatio": "3:2",
-      "format": "png",
-      "thumbnailFormat": "webp",
-      "tags": [
-        "4K",
         "Landscape"
       ]
     },
@@ -2876,6 +2876,23 @@
       "tags": [
         "Landscape"
       ]
+    },
+    {
+      "id": "collection 2-saber.jpg",
+      "name": "saber",
+      "filename": "saber.jpg",
+      "collection": 2,
+      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%202/saber.jpg",
+      "thumbnailSrc": "/thumbnails/collection 2/saber.jpg.webp",
+      "width": 2000,
+      "height": 1125,
+      "resolution": "2000x1125",
+      "ratio": "16:9",
+      "ratioNumeric": 1.7778,
+      "normalizedRatio": "16:9",
+      "format": "jpeg",
+      "thumbnailFormat": "webp",
+      "tags": []
     },
     {
       "id": "collection 2-sad-wings-of-destiny.jpg",
@@ -4872,6 +4889,25 @@
       ]
     },
     {
+      "id": "collection 3-road_on_a_dam.jpg",
+      "name": "road_on_a_dam",
+      "filename": "road_on_a_dam.jpg",
+      "collection": 3,
+      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%203/road_on_a_dam.jpg",
+      "thumbnailSrc": "/thumbnails/collection 3/road_on_a_dam.jpg.webp",
+      "width": 2560,
+      "height": 1600,
+      "resolution": "2560x1600",
+      "ratio": "8:5",
+      "ratioNumeric": 1.6,
+      "normalizedRatio": "16:10",
+      "format": "jpeg",
+      "thumbnailFormat": "webp",
+      "tags": [
+        "Landscape"
+      ]
+    },
+    {
       "id": "collection 3-road-2.jpg",
       "name": "road-2",
       "filename": "road-2.jpg",
@@ -4908,25 +4944,6 @@
       "thumbnailFormat": "webp",
       "tags": [
         "4K",
-        "Landscape"
-      ]
-    },
-    {
-      "id": "collection 3-road_on_a_dam.jpg",
-      "name": "road_on_a_dam",
-      "filename": "road_on_a_dam.jpg",
-      "collection": 3,
-      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%203/road_on_a_dam.jpg",
-      "thumbnailSrc": "/thumbnails/collection 3/road_on_a_dam.jpg.webp",
-      "width": 2560,
-      "height": 1600,
-      "resolution": "2560x1600",
-      "ratio": "8:5",
-      "ratioNumeric": 1.6,
-      "normalizedRatio": "16:10",
-      "format": "jpeg",
-      "thumbnailFormat": "webp",
-      "tags": [
         "Landscape"
       ]
     },
@@ -6979,7 +6996,7 @@
       "height": 1500,
       "resolution": "3000x1500",
       "ratio": "2:1",
-      "ratioNumeric": 2.0,
+      "ratioNumeric": 2,
       "normalizedRatio": "16:9",
       "format": "jpeg",
       "thumbnailFormat": "webp",
@@ -8761,6 +8778,25 @@
       ]
     },
     {
+      "id": "collection 7-forest_painting.jpg",
+      "name": "forest_painting",
+      "filename": "forest_painting.jpg",
+      "collection": 7,
+      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%207/forest_painting.jpg",
+      "thumbnailSrc": "/thumbnails/collection 7/forest_painting.jpg.webp",
+      "width": 1200,
+      "height": 646,
+      "resolution": "1200x646",
+      "ratio": "600:323",
+      "ratioNumeric": 1.8575851393188854,
+      "normalizedRatio": "16:9",
+      "format": "jpeg",
+      "thumbnailFormat": "webp",
+      "tags": [
+        "Landscape"
+      ]
+    },
+    {
       "id": "collection 7-forest-2.jpg",
       "name": "forest-2",
       "filename": "forest-2.jpg",
@@ -8816,25 +8852,6 @@
       "thumbnailFormat": "webp",
       "tags": [
         "4K",
-        "Landscape"
-      ]
-    },
-    {
-      "id": "collection 7-forest_painting.jpg",
-      "name": "forest_painting",
-      "filename": "forest_painting.jpg",
-      "collection": 7,
-      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%207/forest_painting.jpg",
-      "thumbnailSrc": "/thumbnails/collection 7/forest_painting.jpg.webp",
-      "width": 1200,
-      "height": 646,
-      "resolution": "1200x646",
-      "ratio": "600:323",
-      "ratioNumeric": 1.8575851393188854,
-      "normalizedRatio": "16:9",
-      "format": "jpeg",
-      "thumbnailFormat": "webp",
-      "tags": [
         "Landscape"
       ]
     },
@@ -10313,7 +10330,7 @@
       "height": 1280,
       "resolution": "2560x1280",
       "ratio": "2:1",
-      "ratioNumeric": 2.0,
+      "ratioNumeric": 2,
       "normalizedRatio": "16:9",
       "format": "png",
       "thumbnailFormat": "webp",
@@ -10371,7 +10388,7 @@
       "height": 5000,
       "resolution": "5000x5000",
       "ratio": "1:1",
-      "ratioNumeric": 1.0,
+      "ratioNumeric": 1,
       "normalizedRatio": "1:1",
       "format": "jpeg",
       "thumbnailFormat": "webp",
@@ -10595,25 +10612,6 @@
       ]
     },
     {
-      "id": "collection 8-river.jpg",
-      "name": "river",
-      "filename": "river.jpg",
-      "collection": 8,
-      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%208/river.jpg",
-      "thumbnailSrc": "/thumbnails/collection 8/river.jpg.webp",
-      "width": 2560,
-      "height": 1440,
-      "resolution": "2560x1440",
-      "ratio": "16:9",
-      "ratioNumeric": 1.7777777777777777,
-      "normalizedRatio": "16:9",
-      "format": "jpeg",
-      "thumbnailFormat": "webp",
-      "tags": [
-        "Landscape"
-      ]
-    },
-    {
       "id": "collection 8-river_forest.png",
       "name": "river_forest",
       "filename": "river_forest.png",
@@ -10627,6 +10625,25 @@
       "ratioNumeric": 1.7777777777777777,
       "normalizedRatio": "16:9",
       "format": "png",
+      "thumbnailFormat": "webp",
+      "tags": [
+        "Landscape"
+      ]
+    },
+    {
+      "id": "collection 8-river.jpg",
+      "name": "river",
+      "filename": "river.jpg",
+      "collection": 8,
+      "src": "https://raw.githubusercontent.com/Firefly-SL/wal-collection/main/collection%208/river.jpg",
+      "thumbnailSrc": "/thumbnails/collection 8/river.jpg.webp",
+      "width": 2560,
+      "height": 1440,
+      "resolution": "2560x1440",
+      "ratio": "16:9",
+      "ratioNumeric": 1.7777777777777777,
+      "normalizedRatio": "16:9",
+      "format": "jpeg",
       "thumbnailFormat": "webp",
       "tags": [
         "Landscape"
@@ -10993,7 +11010,7 @@
       "height": 1500,
       "resolution": "1500x1500",
       "ratio": "1:1",
-      "ratioNumeric": 1.0,
+      "ratioNumeric": 1,
       "normalizedRatio": "1:1",
       "format": "jpeg",
       "thumbnailFormat": "webp",
