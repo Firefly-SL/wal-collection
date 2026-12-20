@@ -182,7 +182,7 @@ def thumbnail_exists_in_supabase(object_path: str) -> tuple[bool, int]:
             return True, size
 
     except urllib.error.HTTPError as exc:
-        if exc.code == 404:
+        if exc.code in (400, 404):
             return False, 0
         raise
 
@@ -207,10 +207,16 @@ def upsert_manifest_to_supabase(manifest: dict) -> None:
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        if resp.status not in (200, 201, 204):
-            raise RuntimeError(f"Manifest upsert failed ({resp.status})")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            if resp.status not in (200, 201, 204):
+                raise RuntimeError(f"Manifest upsert failed ({resp.status})")
 
+    except urllib.error.HTTPError as exc:
+        error_body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            f"Manifest upsert failed ({exc.code}): {error_body}"
+        ) from exc
 
 def main() -> None:
     if not SUPABASE_URL or not SUPABASE_SECRET_KEY:
@@ -233,6 +239,7 @@ def main() -> None:
     for fallback_number, (collection_name, folder) in enumerate(collections, start=1):
         number = collection_number(collection_name, fallback_number)
         files = image_files(folder)
+        collection_skipped = 0
         print(f"Processing {collection_name}: {len(files)} image(s)")
 
         for source in files:
@@ -256,7 +263,7 @@ def main() -> None:
                 exists, existing_size = thumbnail_exists_in_supabase(object_path)
 
                 if exists:
-                    print(f"SKIPPED: {object_path} already exists")
+                    collection_skipped += 1
                     thumbnail_url = f"/api/thumbnails/{quote(object_path, safe='/')}"
                     total_thumbnail_size += existing_size
                     skipped += 1
@@ -311,6 +318,8 @@ def main() -> None:
                 "thumbnailFormat": thumbnail_format,
                 "tags": tags,
             })
+        
+        print(f"  Skipped: {collection_skipped}")
 
     entries.sort(key=lambda item: (
         item["collection"], natural_key(item["filename"])
