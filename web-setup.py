@@ -161,6 +161,31 @@ def upload_thumbnail_to_supabase(object_path: str, data: bytes) -> str:
     return f"/api/thumbnails/{encoded_path}"
 
 
+def thumbnail_exists_in_supabase(object_path: str) -> tuple[bool, int]:
+    encoded_bucket = quote(SUPABASE_THUMBNAILS_BUCKET, safe="")
+    encoded_path = quote(object_path, safe="/")
+
+    url = (
+        f"{SUPABASE_URL}/storage/v1/object/"
+        f"{encoded_bucket}/{encoded_path}"
+    )
+
+    req = urllib.request.Request(
+        url,
+        method="HEAD",
+        headers={"apikey": SUPABASE_SECRET_KEY},
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            size = int(resp.headers.get("Content-Length", 0))
+            return True, size
+
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return False, 0
+        raise
+
 def upsert_manifest_to_supabase(manifest: dict) -> None:
     url = f"{SUPABASE_URL}/rest/v1/app_documents?on_conflict=key"
     payload = json.dumps(
@@ -199,7 +224,7 @@ def main() -> None:
     entries = []
     total_original_size = 0
     total_thumbnail_size = 0
-    uploaded = failed = 0
+    uploaded = skipped = failed = 0
 
     print(f"Scanning collections in: {IMAGE_ROOT}")
     print(f"Using raw image URL base: {RAW_BASE_URL}")
@@ -224,21 +249,36 @@ def main() -> None:
                 continue
 
             object_path = f"{collection_name}/{source.name}.webp"
-            thumb_bytes = make_thumbnail_bytes(source)
             thumbnail_format = "webp"
             thumbnail_url = raw_url(source)
 
-            if thumb_bytes is not None:
-                try:
-                    thumbnail_url = upload_thumbnail_to_supabase(object_path, thumb_bytes)
-                    total_thumbnail_size += len(thumb_bytes)
-                    uploaded += 1
-                except (urllib.error.URLError, RuntimeError) as exc:
-                    print(f"WARNING: upload failed for {object_path}: {exc}", file=sys.stderr)
-                    thumbnail_format = image_format
-                    total_thumbnail_size += stat.st_size
-                    failed += 1
-            else:
+            try:
+                exists, existing_size = thumbnail_exists_in_supabase(object_path)
+
+                if exists:
+                    print(f"SKIPPED: {object_path} already exists")
+                    thumbnail_url = f"/api/thumbnails/{quote(object_path, safe='/')}"
+                    total_thumbnail_size += existing_size
+                    skipped += 1
+                else:
+                    thumb_bytes = make_thumbnail_bytes(source)
+
+                    if thumb_bytes is not None:
+                        thumbnail_url = upload_thumbnail_to_supabase(
+                            object_path, thumb_bytes
+                        )
+                        total_thumbnail_size += len(thumb_bytes)
+                        uploaded += 1
+                    else:
+                        thumbnail_format = image_format
+                        total_thumbnail_size += stat.st_size
+                        failed += 1
+
+            except (urllib.error.URLError, RuntimeError) as exc:
+                print(
+                    f"WARNING: thumbnail processing failed for {object_path}: {exc}",
+                    file=sys.stderr,
+                )
                 thumbnail_format = image_format
                 total_thumbnail_size += stat.st_size
                 failed += 1
@@ -295,7 +335,7 @@ def main() -> None:
     print(f"Collections: {len(collections)}")
     print(f"Original images: {total_original_size / mib:.2f} MiB")
     print(f"Thumbnails uploaded: {total_thumbnail_size / mib:.2f} MiB")
-    print(f"Uploaded: {uploaded}, failed: {failed}")
+    print(f"Uploaded: {uploaded}, Skipped: {skipped}, failed: {failed}")
 
 
 if __name__ == "__main__":
