@@ -29,6 +29,8 @@
 ![rei_ayanami.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/rei_ayanami.jpg>)
 <a name="retro-gruv-computer"></a>
 ![retro-gruv-computer.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/retro-gruv-computer.jpg>)
+<a name="saber"></a>
+![saber.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/saber.jpg>)
 <a name="sad-wings-of-destiny"></a>
 ![sad-wings-of-destiny.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/sad-wings-of-destiny.jpg>)
 <a name="skyscrapercity_image_50"></a>
@@ -41,8 +43,6 @@
 ![tools.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/tools.jpg>)
 <a name="town"></a>
 ![town.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/town.jpg>)
-<a name="vagabond_sword_water"></a>
-![vagabond_sword_water.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/vagabond_sword_water.jpg>)
 
 
 [← Previous](<page 4.md>) | 
