@@ -33,7 +33,7 @@ jobs:
       - name: Generate thumbnails and sync manifest to Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_THUMBNAILS_BUCKET: ${{ vars.SUPABASE_THUMBNAILS_BUCKET || 'thumbnails' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_BRANCH: ${{ github.ref_name }}
