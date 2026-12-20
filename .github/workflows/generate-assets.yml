@@ -40,4 +40,4 @@ jobs:
           IMAGE_ROOT: "."
           THUMBNAIL_MAX_DIMENSION: "800"
           THUMBNAIL_QUALITY: "70"
-        run: python scripts/web-setup.py
+        run: python web-setup.py
