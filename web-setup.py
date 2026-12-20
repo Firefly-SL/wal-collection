@@ -37,7 +37,7 @@ RAW_BASE_URL = os.getenv(
 ).rstrip("/")
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
-SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+SUPABASE_SECRET_KEY = os.getenv("SUPABASE_SECRET_KEY", "").strip()
 SUPABASE_THUMBNAILS_BUCKET = (
     os.getenv("SUPABASE_THUMBNAILS_BUCKET", "thumbnails").strip() or "thumbnails"
 )
@@ -148,8 +148,7 @@ def upload_thumbnail_to_supabase(object_path: str, data: bytes) -> str:
         data=data,
         method="PUT",
         headers={
-            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            "apikey": SUPABASE_SECRET_KEY,
             "Content-Type": "image/webp",
             "x-upsert": "true",
             "Cache-Control": "public, max-age=31536000, immutable",
@@ -178,8 +177,7 @@ def upsert_manifest_to_supabase(manifest: dict) -> None:
         data=payload,
         method="POST",
         headers={
-            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            "apikey": SUPABASE_SECRET_KEY,
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
         },
@@ -190,9 +188,9 @@ def upsert_manifest_to_supabase(manifest: dict) -> None:
 
 
 def main() -> None:
-    if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
+    if not SUPABASE_URL or not SUPABASE_SECRET_KEY:
         print(
-            "ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY environment variables are required.",
+            "ERROR: SUPABASE_URL and SUPABASE_SECRET_KEY environment variables are required.",
             file=sys.stderr,
         )
         sys.exit(1)
