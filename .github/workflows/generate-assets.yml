@@ -4,19 +4,19 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: wallpaper-assets-release
+  group: wallpaper-assets-sync
   cancel-in-progress: false
 
 jobs:
-  generate-and-release:
+  sync-assets:
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -30,54 +30,14 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install Pillow
 
-      - name: Generate metadata and thumbnails
+      - name: Generate thumbnails and sync manifest to Supabase
         env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_THUMBNAILS_BUCKET: ${{ vars.SUPABASE_THUMBNAILS_BUCKET || 'thumbnails' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_BRANCH: ${{ github.ref_name }}
-          IMAGE_ROOT: .
+          IMAGE_ROOT: "."
           THUMBNAIL_MAX_DIMENSION: "800"
           THUMBNAIL_QUALITY: "70"
-        run: python web-setup.py
-
-      - name: Commit updated metadata.json
-        run: |
-          if ! git diff --quiet -- metadata.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add metadata.json
-            git commit -m "chore: update generated wallpaper metadata"
-            git push
-          else
-            echo "metadata.json is already up to date : )"
-          fi
-
-      - name: Prepare release
-        id: release_meta
-        run: |
-          echo "date=$(date -u +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
-          ARCHIVE_SIZE=$(du -h thumbnails.tar.gz | cut -f1)
-          WALLPAPER_COUNT=$(python -c "import json; print(json.load(open('metadata.json'))['totalWallpapers'])")
-          COLLECTION_COUNT=$(python -c "import json; print(json.load(open('metadata.json'))['totalCollections'])")
-          THUMBNAIL_SIZE=$(python -c "import json; print(round(json.load(open('metadata.json'))['totalThumbnailSize'] / 1048576, 2))")
-          {
-            echo "Automatically generated wallpaper thumbnail archive."
-            echo
-            echo "- Wallpapers: ${WALLPAPER_COUNT}"
-            echo "- Collections: ${COLLECTION_COUNT}"
-            echo "- Total generated thumbnail data: ${THUMBNAIL_SIZE} MiB"
-            echo "- Compressed archive size: ${ARCHIVE_SIZE}"
-            echo "- Source commit: ${{ github.sha }}"
-          } > release-notes.md
-
-      - name: Publish thumbnail archive
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: thumbnails-latest
-          name: vercel-${{ steps.release_meta.outputs.date }}
-          body_path: release-notes.md
-          files: thumbnails.tar.gz
-          overwrite_files: true
-          fail_on_unmatched_files: true
-          prerelease: false
-          make_latest: false
-          generate_release_notes: false
+        run: python scripts/web-setup.py
