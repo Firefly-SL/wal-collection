@@ -6,11 +6,14 @@ This script is for to generate the thumbnails and metadata for wal-collection we
 
 from __future__ import annotations
 
+import io
 import json
+import math
 import os
 import re
 import sys
-import tarfile
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -20,12 +23,9 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 ROOT = Path(__file__).resolve().parent
 IMAGE_ROOT = (ROOT / os.getenv("IMAGE_ROOT", ".")).resolve()
-THUMBNAIL_ROOT = ROOT / "thumbnails"
-MANIFEST_PATH = ROOT / "metadata.json"
-ARCHIVE_PATH = ROOT / "thumbnails.tar.gz"
 
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-EXCLUDED_DIRS = { ".git", ".github", "thumbnails" }
+EXCLUDED_DIRS = {".git", ".github", "thumbnails", "scripts", "node_modules"}
 MAX_THUMBNAIL_DIMENSION = int(os.getenv("THUMBNAIL_MAX_DIMENSION", "800"))
 THUMBNAIL_QUALITY = int(os.getenv("THUMBNAIL_QUALITY", "70"))
 
@@ -36,6 +36,13 @@ RAW_BASE_URL = os.getenv(
     f"https://raw.githubusercontent.com/{REPOSITORY}/{quote(BRANCH, safe='/')}",
 ).rstrip("/")
 
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+SUPABASE_THUMBNAILS_BUCKET = (
+    os.getenv("SUPABASE_THUMBNAILS_BUCKET", "thumbnails").strip() or "thumbnails"
+)
+MANIFEST_DOC_KEY = "wallpaper_manifest"
+
 STANDARD_RATIOS = [
     ("16:9", 16 / 9), ("16:10", 16 / 10), ("4:3", 4 / 3),
     ("3:2", 3 / 2), ("5:4", 5 / 4), ("21:9", 21 / 9),
@@ -45,12 +52,13 @@ STANDARD_RATIOS = [
 
 
 def natural_key(value: str):
-    return [int(part) if part.isdigit() else part.lower()
-            for part in re.split(r"(\d+)", value)]
+    return [
+        int(part) if part.isdigit() else part.lower()
+        for part in re.split(r"(\d+)", value)
+    ]
 
 
 def simplified_ratio(width: int, height: int) -> str:
-    import math
     divisor = math.gcd(width, height)
     return f"{width // divisor}:{height // divisor}"
 
@@ -74,8 +82,10 @@ def collection_number(name: str, fallback: int) -> int:
 
 def image_files(folder: Path) -> list[Path]:
     return sorted(
-        (p for p in folder.iterdir()
-         if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS),
+        (
+            p for p in folder.iterdir()
+            if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS
+        ),
         key=lambda p: natural_key(p.name),
     )
 
@@ -100,9 +110,8 @@ def discover_collections() -> list[tuple[str, Path]]:
     return found
 
 
-def make_thumbnail(source: Path, destination: Path) -> bool:
+def make_thumbnail_bytes(source: Path) -> bytes | None:
     try:
-        destination.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(source) as original:
             image = ImageOps.exif_transpose(original)
             image.thumbnail(
@@ -111,34 +120,92 @@ def make_thumbnail(source: Path, destination: Path) -> bool:
             )
             if image.mode not in ("RGB", "RGBA"):
                 image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+            buf = io.BytesIO()
             image.save(
-                destination,
+                buf,
                 format="WEBP",
                 quality=THUMBNAIL_QUALITY,
                 method=4,
             )
-        return True
+            return buf.getvalue()
     except (OSError, UnidentifiedImageError, ValueError) as exc:
         print(f"WARNING: thumbnail failed for {source}: {exc}", file=sys.stderr)
-        return False
+        return None
 
 
 def raw_url(path: Path) -> str:
-    relative_path = path.relative_to(ROOT).as_posix()
+    relative_path = path.relative_to(IMAGE_ROOT).as_posix()
     return f"{RAW_BASE_URL}/{quote(relative_path, safe='/')}"
 
 
+def upload_thumbnail_to_supabase(object_path: str, data: bytes) -> str:
+    encoded_bucket = quote(SUPABASE_THUMBNAILS_BUCKET, safe="")
+    encoded_path = quote(object_path, safe="/")
+    url = f"{SUPABASE_URL}/storage/v1/object/{encoded_bucket}/{encoded_path}"
+
+    req = urllib.request.Request(
+        url,
+        data=data,
+        method="PUT",
+        headers={
+            "apikey": SUPABASE_SERVICE_ROLE_KEY,
+            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            "Content-Type": "image/webp",
+            "x-upsert": "true",
+            "Cache-Control": "public, max-age=31536000, immutable",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        if resp.status not in (200, 201):
+            raise RuntimeError(f"Storage upload failed ({resp.status}) for {object_path}")
+
+    return f"/api/thumbnails/{encoded_path}"
+
+
+def upsert_manifest_to_supabase(manifest: dict) -> None:
+    url = f"{SUPABASE_URL}/rest/v1/app_documents?on_conflict=key"
+    payload = json.dumps(
+        {
+            "key": MANIFEST_DOC_KEY,
+            "data": manifest,
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        method="POST",
+        headers={
+            "apikey": SUPABASE_SERVICE_ROLE_KEY,
+            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        if resp.status not in (200, 201, 204):
+            raise RuntimeError(f"Manifest upsert failed ({resp.status})")
+
+
 def main() -> None:
-    THUMBNAIL_ROOT.mkdir(parents=True, exist_ok=True)
+    if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
+        print(
+            "ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY environment variables are required.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     collections = discover_collections()
     entries = []
     total_original_size = 0
     total_thumbnail_size = 0
-    generated = skipped = failed = 0
-    valid_thumbnail_paths: set[Path] = set()
+    uploaded = failed = 0
 
     print(f"Scanning collections in: {IMAGE_ROOT}")
     print(f"Using raw image URL base: {RAW_BASE_URL}")
+    print(f"Pushing thumbnails to bucket: {SUPABASE_THUMBNAILS_BUCKET}")
 
     for fallback_number, (collection_name, folder) in enumerate(collections, start=1):
         number = collection_number(collection_name, fallback_number)
@@ -158,38 +225,30 @@ def main() -> None:
                 failed += 1
                 continue
 
-            thumb_relative = Path("thumbnails") / collection_name / f"{source.name}.webp"
-            thumb_path = ROOT / thumb_relative
-            valid_thumbnail_paths.add(thumb_path)
-            thumb_path.parent.mkdir(parents=True, exist_ok=True)
-
-            regenerate = (
-                not thumb_path.exists()
-                or stat.st_mtime_ns > thumb_path.stat().st_mtime_ns
-            )
+            object_path = f"{collection_name}/{source.name}.webp"
+            thumb_bytes = make_thumbnail_bytes(source)
             thumbnail_format = "webp"
-            thumbnail_url = "/" + thumb_relative.as_posix()
+            thumbnail_url = raw_url(source)
 
-            if regenerate:
-                if make_thumbnail(source, thumb_path):
-                    generated += 1
-                else:
-                    thumbnail_url = raw_url(source)
+            if thumb_bytes is not None:
+                try:
+                    thumbnail_url = upload_thumbnail_to_supabase(object_path, thumb_bytes)
+                    total_thumbnail_size += len(thumb_bytes)
+                    uploaded += 1
+                except (urllib.error.URLError, RuntimeError) as exc:
+                    print(f"WARNING: upload failed for {object_path}: {exc}", file=sys.stderr)
                     thumbnail_format = image_format
+                    total_thumbnail_size += stat.st_size
                     failed += 1
             else:
-                skipped += 1
+                thumbnail_format = image_format
+                total_thumbnail_size += stat.st_size
+                failed += 1
 
-            thumb_size = thumb_path.stat().st_size if thumb_path.exists() else stat.st_size
             total_original_size += stat.st_size
-            total_thumbnail_size += thumb_size
 
             ratio_numeric = width / height
-            tags = []
-            if width >= 7680 or height >= 4320:
-                tags.append("8K")
-            elif width >= 3840 or height >= 2160:
-                tags.append("4K")
+            tags: list[str] = []
             if ratio_numeric > 1:
                 tags.append("Landscape")
             elif ratio_numeric < 1:
@@ -215,20 +274,6 @@ def main() -> None:
                 "tags": tags,
             })
 
-    for existing in THUMBNAIL_ROOT.rglob("*"):
-        if existing.is_file() and existing not in valid_thumbnail_paths:
-            existing.unlink()
-            print(f"Removed orphaned thumbnail: {existing.relative_to(ROOT)}")
-    for directory in sorted(
-        (p for p in THUMBNAIL_ROOT.rglob("*") if p.is_dir()),
-        key=lambda p: len(p.parts),
-        reverse=True,
-    ):
-        try:
-            directory.rmdir()
-        except OSError:
-            pass
-
     entries.sort(key=lambda item: (
         item["collection"], natural_key(item["filename"])
     ))
@@ -243,27 +288,17 @@ def main() -> None:
         "wallpapers": entries,
     }
 
-    temp_manifest = MANIFEST_PATH.with_suffix(".json.tmp")
-    temp_manifest.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    temp_manifest.replace(MANIFEST_PATH)
+    print(f"Upserting manifest ({len(entries)} wallpapers) to app_documents['{MANIFEST_DOC_KEY}']...")
+    upsert_manifest_to_supabase(manifest)
 
-    with tarfile.open(ARCHIVE_PATH, "w:gz") as archive:
-        if THUMBNAIL_ROOT.exists():
-            archive.add(THUMBNAIL_ROOT, arcname="thumbnails")
-
-    archive_size = ARCHIVE_PATH.stat().st_size if ARCHIVE_PATH.exists() else 0
     mib = 1024 * 1024
     print("\nCompleted")
     print(f"Wallpapers: {len(entries)}")
     print(f"Collections: {len(collections)}")
     print(f"Original images: {total_original_size / mib:.2f} MiB")
-    print(f"Thumbnails: {total_thumbnail_size / mib:.2f} MiB")
-    print(f"Generated: {generated}, skipped: {skipped}, failed: {failed}")
-    print(f"Manifest: {MANIFEST_PATH}")
-    print(f"Archive: {ARCHIVE_PATH}")
+    print(f"Thumbnails uploaded: {total_thumbnail_size / mib:.2f} MiB")
+    print(f"Uploaded: {uploaded}, failed: {failed}")
+
 
 if __name__ == "__main__":
     main()
