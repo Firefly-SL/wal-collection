@@ -1,3 +1,4 @@
+
 name: Run web-setup
 
 on:
@@ -24,17 +25,14 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.14"
+          cache: 'pip'
 
-      - name: Install image libraries
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install Pillow
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      - name: Generate thumbnails and sync manifest to Supabase
+      - name: Generate thumbnails and sync manifest to Vercel Blob
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          SUPABASE_THUMBNAILS_BUCKET: ${{ vars.SUPABASE_THUMBNAILS_BUCKET || 'thumbnails' }}
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_BRANCH: ${{ github.ref_name }}
           IMAGE_ROOT: "."

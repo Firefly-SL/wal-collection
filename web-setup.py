@@ -12,13 +12,13 @@ import math
 import os
 import re
 import sys
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+from vercel.blob import sync as blob
+from vercel.blob import BlobNotFoundError
 
 
 ROOT = Path(__file__).resolve().parent
@@ -36,11 +36,7 @@ RAW_BASE_URL = os.getenv(
     f"https://raw.githubusercontent.com/{REPOSITORY}/{quote(BRANCH, safe='/')}",
 ).rstrip("/")
 
-SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
-SUPABASE_SECRET_KEY = os.getenv("SUPABASE_SECRET_KEY", "").strip()
-SUPABASE_THUMBNAILS_BUCKET = (
-    os.getenv("SUPABASE_THUMBNAILS_BUCKET", "thumbnails").strip() or "thumbnails"
-)
+BLOB_READ_WRITE_TOKEN = os.getenv("BLOB_READ_WRITE_TOKEN", "").strip()
 MANIFEST_DOC_KEY = "wallpaper_manifest"
 
 STANDARD_RATIOS = [
@@ -138,56 +134,27 @@ def raw_url(path: Path) -> str:
     return f"{RAW_BASE_URL}/{quote(relative_path, safe='/')}"
 
 
-def upload_thumbnail_to_supabase(object_path: str, data: bytes) -> str:
-    encoded_bucket = quote(SUPABASE_THUMBNAILS_BUCKET, safe="")
-    encoded_path = quote(object_path, safe="/")
-    url = f"{SUPABASE_URL}/storage/v1/object/{encoded_bucket}/{encoded_path}"
-
-    req = urllib.request.Request(
-        url,
-        data=data,
-        method="PUT",
-        headers={
-            "apikey": SUPABASE_SECRET_KEY,
-            "Content-Type": "image/webp",
-            "x-upsert": "true",
-            "Cache-Control": "public, max-age=31536000, immutable",
-        },
+def upload_thumbnail_to_blob(object_path: str, data: bytes) -> str:
+    blob.put_blob(
+        object_path,
+        data,
+        access="private",
+        content_type="image/webp",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        if resp.status not in (200, 201):
-            raise RuntimeError(f"Storage upload failed ({resp.status}) for {object_path}")
-
-    return f"/api/thumbnails/{encoded_path}"
+    return f"/api/thumbnails/{quote(object_path, safe='/')}"
 
 
-def thumbnail_exists_in_supabase(object_path: str) -> tuple[bool, int]:
-    encoded_bucket = quote(SUPABASE_THUMBNAILS_BUCKET, safe="")
-    encoded_path = quote(object_path, safe="/")
-
-    url = (
-        f"{SUPABASE_URL}/storage/v1/object/"
-        f"{encoded_bucket}/{encoded_path}"
-    )
-
-    req = urllib.request.Request(
-        url,
-        method="HEAD",
-        headers={"apikey": SUPABASE_SECRET_KEY},
-    )
-
+def thumbnail_exists_in_blob(object_path: str) -> tuple[bool, int]:
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            size = int(resp.headers.get("Content-Length", 0))
-            return True, size
+        result = blob.head_blob(object_path)
+        return True, result.size
+    except BlobNotFoundError:
+        return False, 0
 
-    except urllib.error.HTTPError as exc:
-        if exc.code in (400, 404):
-            return False, 0
-        raise
+        
+def upsert_manifest_to_blob(manifest: dict) -> None:
+    doc_path = f"documents/{MANIFEST_DOC_KEY}.json"
 
-def upsert_manifest_to_supabase(manifest: dict) -> None:
-    url = f"{SUPABASE_URL}/rest/v1/app_documents?on_conflict=key"
     payload = json.dumps(
         {
             "key": MANIFEST_DOC_KEY,
@@ -197,31 +164,19 @@ def upsert_manifest_to_supabase(manifest: dict) -> None:
         ensure_ascii=False,
     ).encode("utf-8")
 
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        method="POST",
-        headers={
-            "apikey": SUPABASE_SECRET_KEY,
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates,return=minimal",
-        },
+    blob.put_blob(
+        doc_path,
+        payload,
+        access="private",
+        content_type="application/json",
+        allow_overwrite=True,
     )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            if resp.status not in (200, 201, 204):
-                raise RuntimeError(f"Manifest upsert failed ({resp.status})")
 
-    except urllib.error.HTTPError as exc:
-        error_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(
-            f"Manifest upsert failed ({exc.code}): {error_body}"
-        ) from exc
-
+    
 def main() -> None:
-    if not SUPABASE_URL or not SUPABASE_SECRET_KEY:
+    if not BLOB_READ_WRITE_TOKEN:
         print(
-            "ERROR: SUPABASE_URL and SUPABASE_SECRET_KEY environment variables are required.",
+            "ERROR: BLOB_READ_WRITE_TOKEN environment variable is required.",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -234,7 +189,6 @@ def main() -> None:
 
     print(f"Scanning collections in: {IMAGE_ROOT}")
     print(f"Using raw image URL base: {RAW_BASE_URL}")
-    print(f"Pushing thumbnails to bucket: {SUPABASE_THUMBNAILS_BUCKET}")
 
     for fallback_number, (collection_name, folder) in enumerate(collections, start=1):
         number = collection_number(collection_name, fallback_number)
@@ -260,7 +214,7 @@ def main() -> None:
             thumbnail_url = raw_url(source)
 
             try:
-                exists, existing_size = thumbnail_exists_in_supabase(object_path)
+                exists, existing_size = thumbnail_exists_in_blob(object_path)
 
                 if exists:
                     collection_skipped += 1
@@ -271,7 +225,7 @@ def main() -> None:
                     thumb_bytes = make_thumbnail_bytes(source)
 
                     if thumb_bytes is not None:
-                        thumbnail_url = upload_thumbnail_to_supabase(
+                        thumbnail_url = upload_thumbnail_to_blob(
                             object_path, thumb_bytes
                         )
                         total_thumbnail_size += len(thumb_bytes)
@@ -281,7 +235,7 @@ def main() -> None:
                         total_thumbnail_size += stat.st_size
                         failed += 1
 
-            except (urllib.error.URLError, RuntimeError) as exc:
+            except Exception as exc:
                 print(
                     f"WARNING: thumbnail processing failed for {object_path}: {exc}",
                     file=sys.stderr,
@@ -335,8 +289,8 @@ def main() -> None:
         "wallpapers": entries,
     }
 
-    print(f"Upserting manifest ({len(entries)} wallpapers) to app_documents['{MANIFEST_DOC_KEY}']...")
-    upsert_manifest_to_supabase(manifest)
+    print(f"Upserting manifest ({len(entries)} wallpapers) to blob['{MANIFEST_DOC_KEY}']...")
+    upsert_manifest_to_blob(manifest)
 
     mib = 1024 * 1024
     print("\nCompleted")
