@@ -3,9 +3,9 @@
 
 
 <a name="vagabond_sword_water"></a>
-![vagabond_sword_water.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/vagabond_sword_water.jpg>)
+![vagabond_sword_water.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/vagabond_sword_water.jpg>)
 <a name="wood"></a>
-![wood.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/collection 2/wood.jpg>)
+![wood.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/wood.jpg>)
 
 
 [← Previous](<page 5.md>) | 

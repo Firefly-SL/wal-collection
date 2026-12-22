@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: wallpaper-assets-sync
@@ -26,16 +26,31 @@ jobs:
         with:
           python-version: "3.14"
           cache: 'pip'
+          cache-dependency-path: .github/scripts/requirements.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r .github/scripts/requirements.txt
 
       - name: Generate thumbnails and sync manifest to Vercel Blob
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           SOURCE_BRANCH: ${{ github.ref_name }}
-          IMAGE_ROOT: "."
+          IMAGE_ROOT: "assets"
           THUMBNAIL_MAX_DIMENSION: "800"
           THUMBNAIL_QUALITY: "70"
-        run: python web-setup.py
+        run: python .github/scripts/web-setup.py
+
+      - name: Commit generated thumbnails
+        if: github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/thumbnail/
+
+          if git diff --cached --quiet; then
+            echo "No thumbnail changes to commit."
+          else
+            git commit -m "chore: generate wallpaper thumbnails [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
