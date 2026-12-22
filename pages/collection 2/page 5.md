@@ -3,6 +3,24 @@
  | [Next →](<page 6.md>)
 
 
+<a name="night_image_13"></a>
+![Night image (13).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (13).jpg>)
+<a name="night_image_15"></a>
+![Night image (15).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (15).jpg>)
+<a name="night_image_3"></a>
+![Night image (3).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (3).jpg>)
+<a name="nordic_image_10"></a>
+![nordic image (10).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (10).png>)
+<a name="nordic_image_15"></a>
+![nordic image (15).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (15).png>)
+<a name="nordic_image_17"></a>
+![nordic image (17).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (17).png>)
+<a name="nordic_image_27"></a>
+![nordic image (27).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (27).jpg>)
+<a name="nordic_image_7"></a>
+![nordic image (7).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (7).png>)
+<a name="oranges"></a>
+![oranges.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/oranges.jpg>)
 <a name="palms"></a>
 ![palms.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/palms.jpg>)
 <a name="panel"></a>
@@ -25,24 +43,6 @@
 ![Red7.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Red7.jpg>)
 <a name="red_moon_snow_forest_joanne_tran"></a>
 ![red_moon_snow_forest_joanne_tran.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/red_moon_snow_forest_joanne_tran.jpg>)
-<a name="rei_ayanami"></a>
-![rei_ayanami.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/rei_ayanami.jpg>)
-<a name="retro-gruv-computer"></a>
-![retro-gruv-computer.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/retro-gruv-computer.jpg>)
-<a name="saber"></a>
-![saber.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/saber.jpg>)
-<a name="sad-wings-of-destiny"></a>
-![sad-wings-of-destiny.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/sad-wings-of-destiny.jpg>)
-<a name="skyscrapercity_image_50"></a>
-![SkyscraperCity image (50).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/SkyscraperCity image (50).jpg>)
-<a name="street"></a>
-![street.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/street.jpg>)
-<a name="the_last_music"></a>
-![the_last_music.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/the_last_music.jpg>)
-<a name="tools"></a>
-![tools.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/tools.jpg>)
-<a name="town"></a>
-![town.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/town.jpg>)
 
 
 [← Previous](<page 4.md>) | 

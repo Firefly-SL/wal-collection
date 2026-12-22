@@ -3,6 +3,24 @@
  | [Next →](<page 5.md>)
 
 
+<a name="marine_tunnel_cloud"></a>
+![marine_tunnel_cloud.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/marine_tunnel_cloud.jpg>)
+<a name="mate-2"></a>
+![mate-2.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mate-2.jpg>)
+<a name="mate-3"></a>
+![mate-3.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mate-3.jpg>)
+<a name="mocha10"></a>
+![mocha10.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha10.png>)
+<a name="mocha12"></a>
+![mocha12.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha12.png>)
+<a name="mocha16"></a>
+![mocha16.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha16.png>)
+<a name="mocha18"></a>
+![mocha18.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha18.jpg>)
+<a name="mocha24"></a>
+![mocha24.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha24.png>)
+<a name="mocha25"></a>
+![mocha25.jpeg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha25.jpeg>)
 <a name="mocha28"></a>
 ![mocha28.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mocha28.png>)
 <a name="mocha35"></a>
@@ -25,24 +43,6 @@
 ![more-coffee.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/more-coffee.jpg>)
 <a name="mushrooms-1"></a>
 ![mushrooms-1.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/mushrooms-1.jpg>)
-<a name="night_image_13"></a>
-![Night image (13).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (13).jpg>)
-<a name="night_image_15"></a>
-![Night image (15).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (15).jpg>)
-<a name="night_image_3"></a>
-![Night image (3).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/Night image (3).jpg>)
-<a name="nordic_image_10"></a>
-![nordic image (10).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (10).png>)
-<a name="nordic_image_15"></a>
-![nordic image (15).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (15).png>)
-<a name="nordic_image_17"></a>
-![nordic image (17).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (17).png>)
-<a name="nordic_image_27"></a>
-![nordic image (27).jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (27).jpg>)
-<a name="nordic_image_7"></a>
-![nordic image (7).png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/nordic image (7).png>)
-<a name="oranges"></a>
-![oranges.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/oranges.jpg>)
 
 
 [← Previous](<page 3.md>) | 

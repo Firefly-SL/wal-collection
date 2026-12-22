@@ -23,26 +23,26 @@
 ![forest_sky_view.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/forest_sky_view.png>)
 <a name="frosts_wallpaper"></a>
 ![frosts_wallpaper.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper.jpg>)
+<a name="frosts_wallpaper1"></a>
+![frosts_wallpaper1.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper1.jpg>)
+<a name="frosts_wallpaper2"></a>
+![frosts_wallpaper2.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper2.jpg>)
+<a name="frosts_wallpaper3"></a>
+![frosts_wallpaper3.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper3.jpg>)
+<a name="frosts_wallpaper4"></a>
+![frosts_wallpaper4.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper4.jpg>)
+<a name="frosts_wallpaper5"></a>
+![frosts_wallpaper5.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper5.jpg>)
+<a name="frosts_wallpaper6"></a>
+![frosts_wallpaper6.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper6.jpg>)
+<a name="frosts_wallpaper7"></a>
+![frosts_wallpaper7.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper7.jpg>)
+<a name="frosts_wallpaper8"></a>
+![frosts_wallpaper8.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper8.jpg>)
+<a name="frosts_wallpaper9"></a>
+![frosts_wallpaper9.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/frosts_wallpaper9.jpg>)
 <a name="gojira"></a>
 ![gojira.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/gojira.jpg>)
-<a name="green1"></a>
-![green1.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/green1.png>)
-<a name="green13"></a>
-![green13.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/green13.png>)
-<a name="green14"></a>
-![green14.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/green14.png>)
-<a name="green7"></a>
-![green7.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/green7.png>)
-<a name="hazy_forest"></a>
-![hazy_forest.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/hazy_forest.jpg>)
-<a name="houes_horse_painting"></a>
-![houes_horse_painting.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/houes_horse_painting.jpg>)
-<a name="houses"></a>
-![houses.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/houses.jpg>)
-<a name="hut"></a>
-![hut.jpg](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/hut.jpg>)
-<a name="idk14"></a>
-![idk14.png](<https://raw.githubusercontent.com/Firefly-SL/wal-collection/refs/heads/main/assets/collection 2/idk14.png>)
 
 
 [← Previous](<page 1.md>) | 
